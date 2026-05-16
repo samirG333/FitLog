@@ -1,19 +1,21 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Layout from "./layout";
-import Categories from "./categories/categories";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Dashboard from "./routes/dashboard";
+import TrainingDetail from "./routes/training-detail";
+import Header from "./components/Header";
 
 function App() {
   return (
-    <div>
-      <BrowserRouter>
+    <Router>
+      <div className="App">
+        {}
+        <Header />
+
         <Routes>
-          <Route path="/" element={<Layout />}>
-            <Route index element={<div>Transaction List</div>} />
-            <Route path="/categoryList" element={<Categories />} />
-          </Route>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/trainingDetail" element={<TrainingDetail />} />
         </Routes>
-      </BrowserRouter>
-    </div>
+      </div>
+    </Router>
   );
 }
 
